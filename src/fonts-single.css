@@ -1,0 +1,9 @@
+/* 파일 1개짜리(오프라인) 버전: 글꼴 파일 1개를 통째로 넣음 (인터넷 없이도 한글 표시)
+   Pretendard — SIL Open Font License 1.1 (https://github.com/orioncactus/pretendard) */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");
+}

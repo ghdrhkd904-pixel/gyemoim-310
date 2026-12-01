@@ -1,0 +1,11 @@
+# 실제 원본 자료 (실명·계좌) — 절대 커밋 금지
+data/
+node_modules/
+dist/
+screenshots/
+.claude/settings.local.json
+dist-single/
+# 실제 계원 이름이 들어 있는 이관 도구·분석 문서 (로컬 전용)
+scripts/import_xls/
+docs/01_엑셀분석_데이터모델.md
+# 실제 자료로 만든 공개용 data.json 은 의도적으로 올릴 때만: git add -f public/data.json

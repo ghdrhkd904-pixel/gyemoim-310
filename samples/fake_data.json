@@ -1,0 +1,463 @@
+{
+ "schemaVersion": 1,
+ "settings": {
+  "clubName": "가짜 계모임",
+  "feeHistory": [
+   {
+    "from": "2026-08",
+    "amount": 30000
+   }
+  ],
+  "generations": [
+   {
+    "name": "1기",
+    "from": "2026-08"
+   }
+  ],
+  "travelRules": [
+   {
+    "from": "2026-08",
+    "perKm": 100,
+    "amount": 10000,
+    "rounding": "floor"
+   }
+  ],
+  "vehicleDefaults": {
+   "kmPerLiter": 9.3,
+   "fuelPrice": 1590
+  },
+  "minReserve": 1000000,
+  "openingBalance": null,
+  "bank": {
+   "name": "카카오뱅크 모임통장"
+  }
+ },
+ "members": [
+  {
+   "id": "f1",
+   "name": "김철수",
+   "aliases": [
+    "철수"
+   ],
+   "role": "회장",
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "name": "이영희",
+   "aliases": [
+    "영희"
+   ],
+   "role": "부회장",
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "name": "박민수",
+   "aliases": [
+    "민수"
+   ],
+   "role": null,
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "name": "최지훈",
+   "aliases": [
+    "지훈"
+   ],
+   "role": null,
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "name": "정해진",
+   "aliases": [
+    "해진"
+   ],
+   "role": null,
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "id": "f6",
+   "name": "강다은",
+   "aliases": [
+    "다은"
+   ],
+   "role": null,
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    },
+    {
+     "from": "2026-10",
+     "status": "paused",
+     "note": "해외 근무"
+    }
+   ]
+  },
+  {
+   "id": "f7",
+   "name": "윤서준",
+   "aliases": [
+    "서준"
+   ],
+   "role": null,
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "id": "f8",
+   "name": "한도윤",
+   "aliases": [
+    "도윤"
+   ],
+   "role": null,
+   "joinMonth": "2026-08",
+   "statusHistory": [
+    {
+     "from": "2026-08",
+     "status": "active"
+    }
+   ]
+  }
+ ],
+ "transactions": [
+  {
+   "id": "x-f1-2026-08",
+   "hash": "x-f1-2026-08",
+   "datetime": "2026-08-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f1",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f1-2026-09",
+   "hash": "x-f1-2026-09",
+   "datetime": "2026-09-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f1",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f2-2026-08",
+   "hash": "x-f2-2026-08",
+   "datetime": "2026-08-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f2",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f2-2026-09",
+   "hash": "x-f2-2026-09",
+   "datetime": "2026-09-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f2",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f3-2026-08",
+   "hash": "x-f3-2026-08",
+   "datetime": "2026-08-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f3",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f3-2026-09",
+   "hash": "x-f3-2026-09",
+   "datetime": "2026-09-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f3",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f4-2026-08",
+   "hash": "x-f4-2026-08",
+   "datetime": "2026-08-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f4",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f4-2026-09",
+   "hash": "x-f4-2026-09",
+   "datetime": "2026-09-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f4",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f5-2026-08",
+   "hash": "x-f5-2026-08",
+   "datetime": "2026-08-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f5",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f5-2026-09",
+   "hash": "x-f5-2026-09",
+   "datetime": "2026-09-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f5",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f6-2026-08",
+   "hash": "x-f6-2026-08",
+   "datetime": "2026-08-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f6",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f6-2026-09",
+   "hash": "x-f6-2026-09",
+   "datetime": "2026-09-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f6",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f7-2026-08",
+   "hash": "x-f7-2026-08",
+   "datetime": "2026-08-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f7",
+   "review": "confirmed"
+  },
+  {
+   "id": "x-f7-2026-09",
+   "hash": "x-f7-2026-09",
+   "datetime": "2026-09-05T09:00:00",
+   "direction": "in",
+   "amount": 30000,
+   "source": "excel",
+   "category": "fee",
+   "memberId": "f7",
+   "review": "confirmed"
+  }
+ ],
+ "feeAllocations": [
+  {
+   "txId": "x-f1-2026-08",
+   "memberId": "f1",
+   "month": "2026-08",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f1-2026-09",
+   "memberId": "f1",
+   "month": "2026-09",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f2-2026-08",
+   "memberId": "f2",
+   "month": "2026-08",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f2-2026-09",
+   "memberId": "f2",
+   "month": "2026-09",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f3-2026-08",
+   "memberId": "f3",
+   "month": "2026-08",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f3-2026-09",
+   "memberId": "f3",
+   "month": "2026-09",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f4-2026-08",
+   "memberId": "f4",
+   "month": "2026-08",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f4-2026-09",
+   "memberId": "f4",
+   "month": "2026-09",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f5-2026-08",
+   "memberId": "f5",
+   "month": "2026-08",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f5-2026-09",
+   "memberId": "f5",
+   "month": "2026-09",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f6-2026-08",
+   "memberId": "f6",
+   "month": "2026-08",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f6-2026-09",
+   "memberId": "f6",
+   "month": "2026-09",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f7-2026-08",
+   "memberId": "f7",
+   "month": "2026-08",
+   "amount": 30000
+  },
+  {
+   "txId": "x-f7-2026-09",
+   "memberId": "f7",
+   "month": "2026-09",
+   "amount": 30000
+  }
+ ],
+ "meetings": [
+  {
+   "id": "g-2026-11",
+   "name": "가평 캠핑",
+   "emoji": "🏕️",
+   "start": "2026-11-14",
+   "end": "2026-11-15",
+   "place": "가평",
+   "attendeeIds": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5"
+   ],
+   "expenses": [
+    {
+     "id": "e1",
+     "date": "2026-11-14",
+     "item": "캠핑장",
+     "amount": 120000,
+     "payer": "f2",
+     "category": "lodging",
+     "receiptIds": []
+    }
+   ],
+   "travelSupports": [
+    {
+     "memberId": "f2",
+     "from": "수원역",
+     "to": "가평",
+     "roundTripKm": 310,
+     "calculated": 30000,
+     "paid": 30000
+    },
+    {
+     "memberId": "f1",
+     "from": "서울역",
+     "to": "가평",
+     "roundTripKm": 236,
+     "calculated": 20000,
+     "paid": 20000
+    },
+    {
+     "memberId": "f3",
+     "from": "대전역",
+     "to": "가평",
+     "roundTripKm": 430,
+     "calculated": 40000,
+     "paid": 40000
+    }
+   ],
+   "vehicles": [],
+   "otherPayouts": []
+  }
+ ],
+ "learnedRules": [],
+ "receipts": [],
+ "auditLog": []
+}
