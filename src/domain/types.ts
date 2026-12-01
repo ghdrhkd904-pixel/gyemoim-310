@@ -152,6 +152,8 @@ export interface Settings {
   bank: { name: string; accountNo?: string; holder?: string };
   rejoinRule?: string;
   notices?: string[];
+  /** 계원용 링크 — key 는 링크의 # 뒤 비밀키 (총무 원본에만 저장, 공개 자료에서는 빠짐) */
+  share?: { key: string; maskNames?: boolean; createdAt: string };
 }
 
 export interface AppData {

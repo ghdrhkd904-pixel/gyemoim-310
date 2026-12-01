@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cn, date } from "../../lib/format";
 import { go, type Route } from "../../store/route";
 import { useStore } from "../../store/AppStore";
+import { Button } from "../ui/button";
 
 const TABS: { route: Route; label: string; icon: typeof House }[] = [
   { route: "home", label: "홈", icon: House },
@@ -13,7 +14,7 @@ const TABS: { route: Route; label: string; icon: typeof House }[] = [
 ];
 
 export function AppShell({ route, children }: { route: Route; children: ReactNode }) {
-  const { data, toastMsg, saveError, source } = useStore();
+  const { data, toastMsg, saveError, canEdit, sync, resolveConflict } = useStore();
   const active = route === "inbox" ? "home" : route === "meeting" ? "meetings" : route;
   return (
     <div className="min-h-dvh md:flex">
@@ -44,13 +45,27 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
       </aside>
 
       <main className="mx-auto w-full min-w-0 max-w-[640px] px-4 lg:max-w-[980px] pt-4 pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pt-10 md:pb-16">
-        {source && source !== "local" && data && (
+        {!canEdit && data && (
           <div className="mb-3 flex items-center gap-2 rounded-[14px] bg-brand-soft px-4 py-3 text-[14px] font-medium text-brand-strong">
             <Eye size={17} className="shrink-0" />
             <span>
               {data.exportedAt ? `${date(data.exportedAt)} 기준 자료` : "공유받은 자료"} · 보기 전용
             </span>
           </div>
+        )}
+        {sync.state === "conflict" && (
+          <div className="mb-3 rounded-[14px] bg-warn-soft px-4 py-3 text-[14px] font-medium text-ink-2">
+            <p className="mb-2">다른 기기에서 먼저 고친 자료가 GitHub 에 있어요. 어느 쪽을 쓸까요?</p>
+            <div className="flex gap-2">
+              <Button size="sm" onClick={() => void resolveConflict("remote")}>GitHub 자료 받기</Button>
+              <Button size="sm" variant="secondary" onClick={() => void resolveConflict("local")}>이 기기 자료로 덮어쓰기</Button>
+            </div>
+          </div>
+        )}
+        {sync.state === "error" && (
+          <button onClick={() => go("settings")} className="mb-3 block w-full rounded-[14px] bg-out-soft px-4 py-3 text-left text-[14px] font-medium text-out">
+            {sync.message}
+          </button>
         )}
         {saveError && (
           <div className="mb-3 rounded-[14px] bg-out-soft px-4 py-3 text-[14px] font-medium text-out">{saveError}</div>

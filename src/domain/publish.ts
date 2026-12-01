@@ -15,6 +15,7 @@ export function publicExport(input: AppData, opts: PublishOptions = {}): AppData
   const d: AppData = structuredClone(input);
   d.exportedAt = new Date().toISOString();
   d.settings.bank = { name: d.settings.bank.name };
+  delete d.settings.share;
   d.receipts = [];
   d.auditLog = [];
   d.learnedRules = [];

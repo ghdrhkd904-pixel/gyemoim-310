@@ -9,7 +9,7 @@ import { Sheet } from "../../components/ui/sheet";
 import { feeAt } from "../../domain/fees";
 import { nowYM } from "../../domain/month";
 import { date, monthLabel, num, won } from "../../lib/format";
-import { ShareCard } from "./ShareCard";
+import { CloudCard, ExcelButton, MemberLinkCard } from "./ShareCard";
 import { useData, useStore } from "../../store/AppStore";
 import { downloadFile, validateData } from "../../store/storage";
 import { go } from "../../store/route";
@@ -37,9 +37,11 @@ export function SettingsPage() {
       <Card className="mb-3">
         <SectionTitle>데이터</SectionTitle>
         <p className="mb-4 text-[14px] leading-relaxed text-ink-3">
-          {source === "local" ? (
+          {source === "cloud" ? (
+            <>자료는 GitHub 에 자동 저장돼요. 혹시 모를 때를 위해 가끔 백업 파일로도 저장해 두세요.</>
+          ) : source === "local" ? (
             <>
-              자료는 {storage.kind}에 자동 저장돼요. 다른 기기로 옮기거나 혹시 모를 때를 위해 가끔 백업 파일로 저장해 두세요.
+              자료는 {storage.kind}에 자동 저장돼요. 가끔 백업 파일로 저장해 두세요.
               {lastBackup && ` (마지막 백업 ${lastBackup.at.slice(0, 10).replace(/-/g, ".")})`}
             </>
           ) : (
@@ -50,14 +52,24 @@ export function SettingsPage() {
           )}
         </p>
         <div className="flex flex-col gap-2">
-          <Button variant="soft" size="lg" block onClick={backup}>
-            <Download size={19} /> 백업 파일로 저장 (.json)
-          </Button>
-          <LoadDataButton label="백업 파일 불러오기" variant="secondary" />
+          {source !== "member" && (
+            <>
+              <Button variant="soft" size="lg" block onClick={backup}>
+                <Download size={19} /> 백업 파일로 저장 (.json)
+              </Button>
+              <LoadDataButton label="백업 파일 불러오기" variant="secondary" />
+            </>
+          )}
+          <ExcelButton />
         </div>
       </Card>
 
-      {canEdit && <ShareCard />}
+      {canEdit && (
+        <>
+          <CloudCard />
+          <MemberLinkCard />
+        </>
+      )}
 
       <Card className="mb-3">
         <SectionTitle
@@ -101,7 +113,7 @@ export function SettingsPage() {
       <RulesSheet open={panel === "rules"} onOpenChange={(o) => setPanel(o ? "rules" : null)} />
       <MembersSheet open={panel === "members"} onOpenChange={(o) => setPanel(o ? "members" : null)} />
 
-      {source !== "embedded" && (
+      {source !== "embedded" && source !== "member" && source !== "cloud" && (
         <Card className="mb-3">
           <SectionTitle>사용 모드</SectionTitle>
           <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4">
@@ -118,11 +130,13 @@ export function SettingsPage() {
         </Card>
       )}
 
+      {source !== "member" && (
       <Card>
         <button onClick={() => setConfirmClear(true)} className="flex h-12 w-full items-center gap-2 text-[15px] font-semibold text-out">
           <Trash size={18} /> 이 기기에서 자료 지우기
         </button>
       </Card>
+      )}
 
       <Sheet
         open={confirmClear}
