@@ -34,6 +34,10 @@ function recentMeetings(meetings: Meeting[], date: string, lookback = columnConf
     .sort((a, b) => b.end.localeCompare(a.end));
 }
 
+/** 카카오뱅크 '거래구분'이나 '내용'이 세이프박스인 거래 */
+export const isSafeboxMove = (t: Pick<Transaction, "bankType" | "counterparty">) =>
+  has(t.bankType, columnConfig.safeboxKeywords) || has(t.counterparty, columnConfig.safeboxKeywords);
+
 export type SettlePart = "personal" | "travel" | "vehicle" | "other";
 
 export type Classified = Pick<
@@ -49,6 +53,9 @@ export type Classified = Pick<
 export function classify(data: AppData, t: Pick<Transaction, "datetime" | "direction" | "amount" | "bankType" | "counterparty" | "memo">): Classified {
   const text = t.counterparty ?? "";
   const rules = data.learnedRules;
+
+  // 0) 세이프박스 이동 — 같은 모임통장 안에서 옮긴 돈 (수입·지출 아님)
+  if (isSafeboxMove(t)) return { category: "safebox", review: "auto" };
 
   // 1) 학습된 규칙 (가맹점·입금자명 완전 일치)
   const rule = rules.find((r) => (r.field === "memo" ? t.memo : t.counterparty)?.replace(/\s+/g, "") === r.match.replace(/\s+/g, ""));

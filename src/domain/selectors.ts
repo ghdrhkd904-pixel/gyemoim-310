@@ -1,4 +1,5 @@
 /** 화면용 계산 (저장하지 않고 매번 도출) */
+import { safeboxInfo } from "./safebox";
 import type { AppData, Member, YM } from "./types";
 import { appBalance, checkBalance } from "./balance";
 import { feeAt, memberFeeStatus, paidByMonth } from "./fees";
@@ -9,7 +10,7 @@ import { nowYM } from "./month";
 export function balanceInfo(data: AppData) {
   const check = checkBalance(data);
   const balance = appBalance(data);
-  const safebox = data.settings.safebox ?? null;
+  const safebox = safeboxInfo(data);
   return {
     balance,
     bankBalance: check.bankBalance,

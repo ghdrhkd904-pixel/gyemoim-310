@@ -73,12 +73,16 @@ export function HomePage() {
             <div className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-1.5 text-ink-2">
                 <Vault size={16} className="text-ink-3" /> 세이프박스
-                <span className="text-[13px] text-ink-4">{bal.safebox.updatedAt.slice(5).replace("-", ".")} 기준</span>
+                <span className="text-[13px] text-ink-4">
+                  {bal.safebox.base
+                    ? `${bal.safebox.base.updatedAt.slice(5).replace("-", ".")} 확인${bal.safebox.moves ? " + 이후 이동" : " 기준"}`
+                    : "옮긴 돈 합계 · 이자 제외"}
+                </span>
               </span>
               <span className="flex items-center gap-1 font-semibold text-ink">
                 {won(bal.safebox.amount)}
                 {canEdit && (
-                  <button onClick={() => setSafeboxOpen(true)} aria-label="세이프박스 금액 수정" className="-mr-2 flex h-9 w-9 items-center justify-center text-ink-3">
+                  <button onClick={() => setSafeboxOpen(true)} aria-label="세이프박스 금액 맞추기" className="-mr-2 flex h-9 w-9 items-center justify-center text-ink-3">
                     <PencilLine size={16} />
                   </button>
                 )}

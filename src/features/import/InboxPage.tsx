@@ -19,6 +19,7 @@ export const CATEGORY_LABEL: Record<TxCategory, string> = {
   travelSupport: "교통비 지급",
   vehicle: "차량 제공 정산",
   otherExpense: "기타 지출",
+  safebox: "세이프박스 이동",
   unclassified: "미분류",
 };
 

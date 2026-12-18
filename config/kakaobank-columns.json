@@ -17,6 +17,7 @@
   },
   "minHeaderMatches": 3,
   "interestKeywords": ["이자", "결산이자", "예금이자"],
+  "safeboxKeywords": ["세이프박스"],
   "transferKeywords": ["이체", "송금", "오픈뱅킹", "모임원송금"],
   "cardKeywords": ["카드", "체크카드", "결제"],
   "meetingWindowDays": 1,

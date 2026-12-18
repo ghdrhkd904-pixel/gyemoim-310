@@ -20,6 +20,7 @@ const CATEGORY: Record<string, string> = {
   travelSupport: "교통비",
   vehicle: "차량정산",
   otherExpense: "기타지출",
+  safebox: "세이프박스이동",
   unclassified: "확인필요",
 };
 

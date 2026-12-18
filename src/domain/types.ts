@@ -27,6 +27,7 @@ export type TxCategory =
   | "travelSupport" // 교통비 지급
   | "vehicle" // 차량 제공 정산
   | "otherExpense" // 기타 지출 (축의금·조의금 등)
+  | "safebox" // 세이프박스 이동 (출금=통장→세이프박스, 입금=세이프박스→통장) — 수입·지출 아님
   | "unclassified";
 
 export type ReviewState = "auto" | "confirmed" | "needsReview";
@@ -154,7 +155,7 @@ export interface Settings {
   notices?: string[];
   /** 계원용 링크 — key 는 링크의 # 뒤 비밀키 (총무 원본에만 저장, 공개 자료에서는 빠짐) */
   share?: { key: string; maskNames?: boolean; createdAt: string };
-  /** 카카오뱅크 세이프박스 — 거래내역 엑셀에 잔액이 안 나와서 총무가 직접 적는 금액 (updatedAt = 확인한 날) */
+  /** 카카오뱅크 세이프박스 — 총무가 앱에서 확인한 금액(이자 포함). updatedAt(YYYY-MM-DD) 다음 날부터의 세이프박스 이동은 자동으로 더하고 뺌 */
   safebox?: { amount: number; updatedAt: string };
 }
 

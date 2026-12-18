@@ -56,8 +56,9 @@ export function monthlyReport(data: AppData, month: YM) {
     .filter((m) => statusAt(m, month) === "active" && m.joinMonth <= month)
     .map((m) => ({ member: m, paid: fullyPaidMonths(data, m.id).has(month) }));
   const others = inMonth.filter((t) => t.category !== "fee" && t.review !== "needsReview");
-  const income = inMonth.filter((t) => t.direction === "in").reduce((s, t) => s + t.amount, 0);
-  const expense = inMonth.filter((t) => t.direction === "out").reduce((s, t) => s + t.amount, 0);
+  // 세이프박스 이동은 같은 통장 안에서 옮긴 돈이라 수입·지출에서 뺌
+  const income = inMonth.filter((t) => t.direction === "in" && t.category !== "safebox").reduce((s, t) => s + t.amount, 0);
+  const expense = inMonth.filter((t) => t.direction === "out" && t.category !== "safebox").reduce((s, t) => s + t.amount, 0);
   const endBalance = balanceAt(data, `${ymAdd(month, 1)}-01T00:00:00`);
   return {
     month,
