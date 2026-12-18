@@ -76,3 +76,21 @@ describe("세이프박스", () => {
     expect(safeboxInfo(pub)?.amount).toBe(safeboxInfo(x)?.amount);
   });
 });
+
+describe("세이프박스 확인 시각", () => {
+  const d0 = () => {
+    const rows = fakeBankRows();
+    let bal = rows.at(-1)!.balanceAfter!;
+    const mk = (datetime: string, amount: number): BankRow => ((bal -= amount), { row: rows.length + 1, datetime, direction: "out", amount, balanceAfter: bal, bankType: "세이프박스", content: "세이프박스" });
+    rows.push(mk("2026-12-18T09:00:00", 100_000), mk("2026-12-18T14:30:00", 245_040));
+    return importBankRows(fakeData(), rows, { now: "2026-12-18T20:00:00" }).data;
+  };
+  it("같은 날이라도 확인한 시각 뒤 이동은 더함", () => {
+    const d = setSettings(d0(), { safebox: { amount: 5_000_000, updatedAt: "2026-12-18", at: "2026-12-18T13:00:00" } });
+    expect(safeboxInfo(d)?.amount).toBe(5_245_040);
+  });
+  it("시각 모르면(예전 자료) 그날 이동은 포함된 것으로 봄", () => {
+    const d = setSettings(d0(), { safebox: { amount: 5_000_000, updatedAt: "2026-12-18" } });
+    expect(safeboxInfo(d)?.amount).toBe(5_000_000);
+  });
+});

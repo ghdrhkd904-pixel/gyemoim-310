@@ -155,8 +155,11 @@ export interface Settings {
   notices?: string[];
   /** 계원용 링크 — key 는 링크의 # 뒤 비밀키 (총무 원본에만 저장, 공개 자료에서는 빠짐) */
   share?: { key: string; maskNames?: boolean; createdAt: string };
-  /** 카카오뱅크 세이프박스 — 총무가 앱에서 확인한 금액(이자 포함). updatedAt(YYYY-MM-DD) 다음 날부터의 세이프박스 이동은 자동으로 더하고 뺌 */
-  safebox?: { amount: number; updatedAt: string };
+  /**
+   * 카카오뱅크 세이프박스 — 총무가 앱에서 확인한 금액(이자 포함).
+   * at(확인한 시각) 이후의 세이프박스 이동은 자동으로 더하고 뺌. at 이 없으면(예전 자료·지난 날짜) updatedAt 그날 끝 기준.
+   */
+  safebox?: { amount: number; updatedAt: string; at?: string };
 }
 
 export interface AppData {
