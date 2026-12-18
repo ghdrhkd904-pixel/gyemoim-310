@@ -12,6 +12,7 @@ import { expenseCategoryOf } from "../../import/classify";
 import { compressImage } from "../../lib/image";
 import { cn, shortDate, won } from "../../lib/format";
 import { useData, useStore } from "../../store/AppStore";
+import { ReceiptThumb, ReceiptViewer, type ReceiptRef } from "./Receipts";
 
 /** 여행 중 휴대폰으로 빠르게 지출 입력 */
 export function ExpenseSheet({ open, onOpenChange, meeting: m, expense }: { open: boolean; onOpenChange: (o: boolean) => void; meeting: Meeting; expense?: Expense }) {
@@ -24,7 +25,8 @@ export function ExpenseSheet({ open, onOpenChange, meeting: m, expense }: { open
   const [payer, setPayer] = useState<string>("club");
   const [day, setDay] = useState<string | null>(null);
   const [note, setNote] = useState("");
-  const [receipts, setReceipts] = useState<{ id?: string; dataUrl: string }[]>([]);
+  const [receipts, setReceipts] = useState<ReceiptRef[]>([]);
+  const [viewing, setViewing] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const fromBank = !!expense?.txId;
@@ -41,7 +43,7 @@ export function ExpenseSheet({ open, onOpenChange, meeting: m, expense }: { open
     setPayer(e?.payer ?? "club");
     setDay(e ? e.date ?? null : days.includes(todayIso) ? todayIso : days[0] ?? null);
     setNote(e?.note ?? "");
-    setReceipts((e?.receiptIds ?? []).map((id) => ({ id, dataUrl: data.receipts.find((r) => r.id === id)?.dataUrl ?? "" })).filter((r) => r.dataUrl));
+    setReceipts((e?.receiptIds ?? []).filter((id) => data.receipts.some((r) => r.id === id)).map((id) => ({ id })));
   };
   useEffect(() => {
     if (open) reset(expense);
@@ -60,7 +62,7 @@ export function ExpenseSheet({ open, onOpenChange, meeting: m, expense }: { open
         const ids: string[] = [];
         for (const r of receipts) {
           if (r.id) ids.push(r.id);
-          else {
+          else if (r.dataUrl) {
             const res = addReceipt(next, r.dataUrl);
             next = res.data;
             ids.push(res.id);
@@ -175,9 +177,7 @@ export function ExpenseSheet({ open, onOpenChange, meeting: m, expense }: { open
           <div className="flex flex-wrap gap-2">
             {receipts.map((r, i) => (
               <div key={i} className="relative">
-                <a href={r.dataUrl} target="_blank" rel="noreferrer">
-                  <img src={r.dataUrl} alt={`영수증 ${i + 1}`} className="h-24 w-20 rounded-[12px] object-cover" />
-                </a>
+                <ReceiptThumb r={r} label={`영수증 ${i + 1}`} onOpen={() => setViewing(i)} />
                 <button
                   type="button"
                   aria-label="사진 빼기"
@@ -201,23 +201,28 @@ export function ExpenseSheet({ open, onOpenChange, meeting: m, expense }: { open
               ref={fileRef}
               type="file"
               accept="image/*"
-              capture="environment"
+              multiple
               className="hidden"
               onChange={async (e) => {
-                const f = e.target.files?.[0];
+                // 휴대폰에서는 '카메라로 찍기 / 앨범에서 고르기' 를 고를 수 있음 (여러 장 가능)
+                const files = [...(e.target.files ?? [])];
                 e.target.value = "";
-                if (!f) return;
+                if (!files.length) return;
                 setBusy(true);
-                try {
-                  setReceipts([...receipts, { dataUrl: await compressImage(f) }]);
-                } catch {
-                  toast("사진을 읽지 못했어요");
-                } finally {
-                  setBusy(false);
+                const added: ReceiptRef[] = [];
+                for (const f of files) {
+                  try {
+                    added.push({ dataUrl: await compressImage(f) });
+                  } catch {
+                    toast("사진을 읽지 못했어요");
+                  }
                 }
+                setReceipts((cur) => [...cur, ...added]);
+                setBusy(false);
               }}
             />
           </div>
+          <ReceiptViewer items={receipts} index={viewing} onClose={() => setViewing(null)} />
         </div>
       </div>
     </Sheet>

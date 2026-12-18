@@ -168,6 +168,10 @@ export interface AppData {
   feeAllocations: FeeAllocation[];
   meetings: Meeting[];
   learnedRules: LearnedRule[];
-  receipts: { id: string; mime: string; dataUrl: string }[];
+  /**
+   * 영수증 사진. dataUrl = 사진이 자료 파일 안에 들어 있음(아직 안 올렸거나 GitHub 미연결),
+   * path = 비공개 자료 저장소의 별도 파일 (GitHub 연결 시 자동으로 옮김 → 자료 파일이 가벼워짐)
+   */
+  receipts: { id: string; mime: string; dataUrl?: string; path?: string }[];
   auditLog: { at: ISODateTime; who: string; action: string; entity: string; detail?: string }[];
 }

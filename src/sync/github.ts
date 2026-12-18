@@ -81,6 +81,25 @@ export async function putFile(r: RepoRef, path: string, text: string, sha: strin
   return j.content.sha;
 }
 
+/** 사진 같은 바이너리 파일 쓰기 (base64 그대로). 이미 있으면 GitHubError(conflict) */
+export async function putBase64(r: RepoRef, path: string, base64: string, message: string, token: string): Promise<void> {
+  const res = await fetch(`${API}/repos/${r.owner}/${r.repo}/contents/${encPath(path)}`, {
+    method: "PUT",
+    headers: { ...headers(token), "Content-Type": "application/json" },
+    body: JSON.stringify({ message, content: base64, ...(r.branch ? { branch: r.branch } : {}) }),
+  });
+  if (!res.ok) return fail(res);
+}
+
+/** 바이너리 파일 받기 (비공개 저장소는 token 필요) */
+export async function getBlob(r: RepoRef, path: string, token?: string): Promise<Blob | null> {
+  const url = `${API}/repos/${r.owner}/${r.repo}/contents/${encPath(path)}${r.branch ? `?ref=${encodeURIComponent(r.branch)}` : ""}`;
+  const res = await fetch(url, { headers: headers(token, "application/vnd.github.raw"), cache: "force-cache" });
+  if (res.status === 404) return null;
+  if (!res.ok) return fail(res);
+  return res.blob();
+}
+
 /** 저장소 접근 확인 → 쓰기 권한 여부 */
 export async function checkRepo(r: RepoRef, token: string): Promise<{ private: boolean; canWrite: boolean; defaultBranch: string }> {
   const res = await fetch(`${API}/repos/${r.owner}/${r.repo}`, { headers: headers(token), cache: "no-store" });

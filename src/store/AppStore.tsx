@@ -1,3 +1,4 @@
+import { uploadReceipts, withUploaded } from "../sync/receipts";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AppData } from "../domain/types";
 import { LocalStorageAdapter, prefs, validateData, type DataStorage } from "./storage";
@@ -149,8 +150,16 @@ export function AppStoreProvider({ children, storage: given }: { children: React
     setSync({ state: "saving" });
     try {
       if (syncState.dirty) {
-        syncState.sha = await pushData(c, d, syncState.sha, prefs.get("who") ?? "총무");
-        if (dataRef.current === d) syncState.dirty = false;
+        // 영수증 사진은 따로 올리고 자료 파일에는 경로만
+        const uploaded = await uploadReceipts(c, d);
+        const out = withUploaded(d, uploaded);
+        syncState.sha = await pushData(c, out, syncState.sha, prefs.get("who") ?? "총무");
+        if (dataRef.current === d) {
+          syncState.dirty = false;
+          if (out !== d) setRemoteData(out); // 이미 올린 것과 같음 → 다시 올리지 않음 (이 기기 저장은 가벼워짐)
+        } else if (uploaded.size) {
+          setData((cur) => (cur ? withUploaded(cur, uploaded) : cur)); // 그새 고친 자료에도 반영 → 곧 다시 저장
+        }
       }
       await publishMembers(c, d);
       setSync({ state: "saved", at: new Date().toISOString() });
