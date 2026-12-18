@@ -8,7 +8,18 @@ import { nowYM } from "./month";
 
 export function balanceInfo(data: AppData) {
   const check = checkBalance(data);
-  return { balance: appBalance(data), bankBalance: check.bankBalance, ok: check.ok, check, hasBank: check.bankBalance != null };
+  const balance = appBalance(data);
+  const safebox = data.settings.safebox ?? null;
+  return {
+    balance,
+    bankBalance: check.bankBalance,
+    ok: check.ok,
+    check,
+    hasBank: check.bankBalance != null,
+    safebox,
+    /** 통장 + 세이프박스 (세이프박스를 안 적었으면 null) */
+    total: safebox && balance != null ? balance + safebox.amount : null,
+  };
 }
 
 export type MonthCell = "paid" | "partial" | "unpaid" | "inactive" | "future";

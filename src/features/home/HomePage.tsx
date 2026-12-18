@@ -1,4 +1,4 @@
-import { ChevronRight, CircleCheck, CircleExclamationPoint, FileSpreadsheet, Landmark } from "lucide-react";
+import { ChevronRight, CircleCheck, CircleExclamationPoint, FileSpreadsheet, Landmark, PencilLine, Plus, Vault } from "lucide-react";
 import { useState } from "react";
 import { Avatar, Badge, Card, CountUp, SectionTitle } from "../../components/ui/basics";
 import { Button } from "../../components/ui/button";
@@ -7,11 +7,13 @@ import { cn, date, monthLabel, num, won } from "../../lib/format";
 import { useData, useStore } from "../../store/AppStore";
 import { go } from "../../store/route";
 import { ImportSheet } from "../import/ImportSheet";
+import { SafeboxSheet } from "./SafeboxSheet";
 
 export function HomePage() {
   const data = useData();
   const { canEdit } = useStore();
   const [importOpen, setImportOpen] = useState(false);
+  const [safeboxOpen, setSafeboxOpen] = useState(false);
   const bal = balanceInfo(data);
   const month = thisMonthStatus(data);
   const pending = pendingCount(data);
@@ -65,6 +67,36 @@ export function HomePage() {
             <div className="text-[24px] font-bold text-ink-4">잔고 확인 전</div>
             <p className="mt-1.5 text-[15px] leading-relaxed text-ink-3">카카오뱅크 거래내역을 한 번 가져오면 통장 잔고가 여기에 표시돼요.</p>
           </div>
+        )}
+        {bal.safebox ? (
+          <div className="mt-4 rounded-[14px] bg-fill px-4 py-3 text-[15px]">
+            <div className="flex items-center justify-between gap-3">
+              <span className="flex items-center gap-1.5 text-ink-2">
+                <Vault size={16} className="text-ink-3" /> 세이프박스
+                <span className="text-[13px] text-ink-4">{bal.safebox.updatedAt.slice(5).replace("-", ".")} 기준</span>
+              </span>
+              <span className="flex items-center gap-1 font-semibold text-ink">
+                {won(bal.safebox.amount)}
+                {canEdit && (
+                  <button onClick={() => setSafeboxOpen(true)} aria-label="세이프박스 금액 수정" className="-mr-2 flex h-9 w-9 items-center justify-center text-ink-3">
+                    <PencilLine size={16} />
+                  </button>
+                )}
+              </span>
+            </div>
+            {bal.total != null && (
+              <div className="mt-2 flex items-center justify-between gap-3 border-t border-line/70 pt-2">
+                <span className="font-semibold text-ink-2">통장 + 세이프박스</span>
+                <span className="text-[17px] font-bold text-brand">{won(bal.total)}</span>
+              </div>
+            )}
+          </div>
+        ) : (
+          canEdit && (
+            <button onClick={() => setSafeboxOpen(true)} className="mt-3 flex min-h-11 items-center gap-1 text-[14px] font-semibold text-ink-3">
+              <Plus size={16} /> 세이프박스 금액 넣기
+            </button>
+          )
         )}
         {canEdit && (
           <Button size="xl" block className="mt-5" onClick={() => setImportOpen(true)}>
@@ -182,6 +214,7 @@ export function HomePage() {
       </div>
 
       <ImportSheet open={importOpen} onOpenChange={setImportOpen} />
+      <SafeboxSheet open={safeboxOpen} onOpenChange={setSafeboxOpen} />
     </div>
   );
 }

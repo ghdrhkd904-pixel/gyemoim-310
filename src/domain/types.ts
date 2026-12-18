@@ -154,6 +154,8 @@ export interface Settings {
   notices?: string[];
   /** 계원용 링크 — key 는 링크의 # 뒤 비밀키 (총무 원본에만 저장, 공개 자료에서는 빠짐) */
   share?: { key: string; maskNames?: boolean; createdAt: string };
+  /** 카카오뱅크 세이프박스 — 거래내역 엑셀에 잔액이 안 나와서 총무가 직접 적는 금액 (updatedAt = 확인한 날) */
+  safebox?: { amount: number; updatedAt: string };
 }
 
 export interface AppData {

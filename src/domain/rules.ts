@@ -18,7 +18,7 @@ export function setTravelRule(data: AppData, from: YM, perKm: number, amount: nu
   return d;
 }
 
-export function setSettings(data: AppData, patch: Partial<Pick<AppData["settings"], "minReserve" | "vehicleDefaults" | "clubName" | "rejoinRule">>): AppData {
+export function setSettings(data: AppData, patch: Partial<Pick<AppData["settings"], "minReserve" | "vehicleDefaults" | "clubName" | "rejoinRule" | "safebox">>): AppData {
   const d = structuredClone(data);
   Object.assign(d.settings, patch);
   return d;
